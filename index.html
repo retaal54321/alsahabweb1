@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>واجهة ربط المواقع</title>
+  <style>
+    /* إعادة تعيين بعض خصائص الصفحة */
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #98b2e2;
+      direction: rtl;
+    }
+    /* الحاوية الرئيسية للـ slider تأخذ كامل عرض وارتفاع الشاشة */
+    .slider {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 100vh;
+      transform-style: preserve-3d;
+      transform: translate(-50%, -50%) rotateY(0deg);
+      animation: rotate 20s infinite linear;
+    }
+    /* تنسيق كل شريحة بحيث تكون أكبر لتملأ مساحة أكبر */
+    .slide {
+      position: absolute;
+      width: 600px;   /* عرض أكبر */
+      height: 400px;  /* طول أكبر */
+      left: 50%;
+      top: 50%;
+      transform-style: preserve-3d;
+      margin: -200px 0 0 -300px; /* لضبط التوسيط (نصف الارتفاع = 200px ونصف العرض = 300px) */
+    }
+    /* توزيع الشرائح حول دائرة بتباعد 120 درجة مع تعديل translateZ لتقليل المسافة بين الشرائح */
+    .slide:nth-child(1) {
+      transform: rotateY(0deg) translateZ(300px);
+    }
+    .slide:nth-child(2) {
+      transform: rotateY(120deg) translateZ(300px);
+    }
+    .slide:nth-child(3) {
+      transform: rotateY(240deg) translateZ(300px);
+    }
+    /* تنسيق الصور داخل الشرائح لتغطي كامل مساحة الشريحة */
+    .slide img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 3px solid #fff;
+      border-radius: 10px;
+    }
+    /* تأثير الدوران باستخدام keyframes */
+    @keyframes rotate {
+      from {
+        transform: translate(-50%, -50%) rotateY(0deg);
+      }
+      to {
+        transform: translate(-50%, -50%) rotateY(360deg);
+      }
+    }
+    /* لجعل الشريحة قابلة للنقر */
+    .slide a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="slider">
+      <!-- الشريحة الأولى -->
+      <div class="slide">
+        <a href="file:///D:/%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%B3%D8%AE%D8%A7%D8%A8/consulting.html" target="_blank">
+          <img src="D:\موقع السخاب\consulting.png.png" alt="الموقع الأول">
+        </a>
+      </div>
+      <!-- الشريحة الثانية -->
+      <div class="slide">
+        <a href="file:///D:/%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%B3%D8%AE%D8%A7%D8%A8/training.html" target="_blank">
+          <img src="D:\موقع السخاب\traing.png.png" alt="الموقع الثاني">
+        </a>
+      </div>
+      <!-- الشريحة الثالثة -->
+      <div class="slide">
+        <a href="file:///D:/%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%B3%D8%AE%D8%A7%D8%A8/technical.html" target="_blank">
+          <img src="D:\موقع السخاب\techincal.png.png" alt="الموقع الثالث">
+        </a>
+      </div>
+  </div>
+</body>
+</html>
